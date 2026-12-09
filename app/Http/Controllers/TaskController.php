@@ -10,12 +10,24 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $tasks = Task::all();
-        return view('tasks.index', compact('tasks'));
-        
+   public function index(Request $request)
+{
+    $query = Task::query();
+
+    if ($request->filled('search')) {
+        $query->where('title', 'ilike', '%' . $request->search . '%');
     }
+
+    if ($request->filled('status')) {
+        $query->where('status', $request->status);
+    }
+
+    $tasks = $query->orderByDesc('id')
+               ->paginate(5)
+               ->withQueryString();
+
+    return view('tasks.index', compact('tasks'));
+}
 
     /**
      * Show the form for creating a new resource.
@@ -55,18 +67,19 @@ class TaskController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Task $task)
-    {
-        $validated = $request -> validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'status' => 'required|in:Completed, Pending',
-        ]);
+ public function update(Request $request, Task $task)
+{
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'status' => 'required|in:Completed,Pending',
+    ]);
 
-        $task -> update($validated);
-        return redirect() -> route('tasks.index') -> with('success', 'Task updated successfully.');
+    $task->update($validated);
 
-    }
+    return redirect()->route('tasks.index')
+        ->with('success', 'Task updated successfully.');
+}
 
     /**
      * Remove the specified resource from storage.
