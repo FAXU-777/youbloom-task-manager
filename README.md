@@ -1,58 +1,206 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Task Manager
 
-## About Laravel
+A simple web-based Task Manager developed using Laravel, PostgreSQL and Bootstrap 4 as part of the youbloom Laravel Developer Internship technical assessment.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Project Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The application allows users to create, view, update, delete and manage tasks through a simple and responsive user interface.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The project follows Laravel's MVC architecture and uses Eloquent ORM for database operations.
 
-## Learning Laravel
+## Technologies Used
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.4
+- Laravel 13
+- PostgreSQL
+- Bootstrap 4.6
+- Blade Templates
+- Eloquent ORM
+- PHPUnit
+- Git and GitHub
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Features
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Core Features
 
-## Agentic Development
+- Create new tasks.
+- View all tasks.
+- Edit existing tasks.
+- Delete tasks with a confirmation modal.
+- Toggle task status between Pending and Completed.
+- Display task creation dates.
+- Validate user input.
+- Visually distinguish completed and pending tasks.
+- Display success and validation messages.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Bonus Features
+
+- Case-insensitive task search by title.
+- Filter tasks by status.
+- Pagination with five tasks per page.
+- Automated feature tests.
+- Responsive user interface.
+
+## Installation and Setup
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- PHP 8.4 with PostgreSQL extensions
+- Composer
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/FAXU-777/youbloom-task-manager.git
+cd youbloom-task-manager
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependencies
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configure the Environment
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Create the Database
 
-## Security Vulnerabilities
+Create a PostgreSQL database named:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```sql
+CREATE DATABASE youbloom_db;
+```
 
-## License
+Update the database configuration in the `.env` file:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=youbloom_db
+DB_USERNAME=postgres
+DB_PASSWORD=
+```
+
+Replace the username and password with your PostgreSQL credentials.
+
+### 5. Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+### 6. Start the Application
+
+```bash
+php artisan serve
+```
+
+Open the following URL in your browser:
+
+http://127.0.0.1:8000
+
+Bootstrap is loaded through a CDN, so an internet connection is required to load the interface styling and modal scripts.
+
+## Database Structure
+
+The application uses a `tasks` table.
+
+| Column | Description |
+|--------|-------------|
+| id | Unique task identifier |
+| title | Required task title |
+| description | Optional task description |
+| status | Pending or Completed |
+| created_at | Task creation timestamp |
+| updated_at | Last modification timestamp |
+
+## Project Structure
+
+- `app/Models/Task.php` - Task model and database interaction.
+- `app/Http/Controllers/TaskController.php` - Application logic and CRUD operations.
+- `resources/views/tasks/` - Task management pages.
+- `resources/views/layouts/` - Shared application layout.
+- `routes/web.php` - Application routes.
+- `database/migrations/` - Database schema.
+- `tests/Feature/TaskTest.php` - Automated feature tests.
+
+## Validation
+
+The application validates task information on the server:
+
+- Title is required and cannot exceed 255 characters.
+- Description is optional.
+- Status is required and must be Pending or Completed.
+
+Laravel's CSRF protection is used for form submissions.
+
+## Automated Testing
+
+The project includes automated feature tests for task management functionality.
+
+To run the tests, first create a separate PostgreSQL database:
+
+```sql
+CREATE DATABASE youbloom_test;
+```
+
+Create a testing environment file:
+
+```bash
+cp .env .env.testing
+```
+
+Update the database name inside `.env.testing`:
+
+```env
+DB_DATABASE=youbloom_test
+```
+
+Ensure the testing environment uses the separate test database before running the tests.
+
+```bash
+php artisan config:clear
+php artisan test
+```
+
+A separate testing database is used to prevent tests from modifying application data.
+
+## Implementation Approach
+
+The application was developed using Laravel's MVC architecture to separate database operations, application logic and user interface components.
+
+Eloquent ORM handles database operations, Blade templates render the interface, and Bootstrap 4 provides responsive styling.
+
+Laravel resource routes are used for CRUD operations, with an additional PATCH route for toggling task status.
+
+Git was used throughout development to maintain a history of implementation changes.
+
+## Assumptions
+
+- The application is designed as a single-user task manager.
+- User authentication is outside the scope of this assessment.
+- Tasks have two possible statuses: Pending and Completed.
+- Newly created tasks are displayed first.
+- Pagination displays five tasks per page.
+- Drag-and-drop task ordering is not implemented.
+
+## Author
+
+Nika Pakhuridze
+
+Computer Science Undergraduate Student
+
+Kutaisi International University
+
+Developed for the youbloom Laravel Developer Internship technical assessment.
